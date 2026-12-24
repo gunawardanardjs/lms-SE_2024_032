@@ -77,6 +77,15 @@ public class  MainFrame extends JFrame {
         refreshTable();
     }
 
+    private void refreshTable() {
+        tableModel.setRowCount(0);
+        for (LibraryItem item : library.getItems()) {
+            tableModel.addRow(new Object[]{
+                    item.getId(), item.getTitle(), item.getClass().getSimpleName(),
+                    detailOf(item), item.isBorrowed() ? "On loan" : "Available"});
+        }
+    }
+
     private String detailOf(LibraryItem item) {
         if (item instanceof Book b) return b.getAuthor();
         if (item instanceof DVD d) return d.getDurationMinutes() + " min";
