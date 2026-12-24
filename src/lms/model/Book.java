@@ -21,6 +21,10 @@ public class Book extends LibraryItem implements Reservable{
         }
     }
 
+    public String getAuthor() {
+        return author;
+    }
+
     public void setAuthor(String author) {
         if(!checkValidate(author)){
             throw new IllegalArgumentException("Author cannot be empty");

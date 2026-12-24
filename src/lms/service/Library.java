@@ -61,20 +61,6 @@ public class Library{
     public List<Member> getMembers(){
         return members;
     }
-//
-//    public Book findBookByIsbn(String isbn) {
-//        for (LibraryItem item : items) {
-//            if (item instanceof Book) {
-//                Book book = (Book) item;
-//                if (isbn != null && isbn.equals(book.getIsbn())) {
-//                    System.out.println("Book found");
-//                    return book;
-//                }
-//            }
-//        }
-//        System.out.println("Book Not Found");
-//        return null;
-//    }
 
     public void printAllLateFees(int daysLate) {
         System.out.println("\n-----Late fees if " + daysLate + " days late-----");
