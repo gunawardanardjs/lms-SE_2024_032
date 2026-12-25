@@ -13,6 +13,14 @@ public class Book extends LibraryItem implements Reservable{
         return super.getTitle();
     }
 
+    public String getAuthor() {
+        return author;
+    }
+
+    public Member getReservedBy() {
+        return reservedBy;
+    }
+
     public void setTitle(String title) {
         if(!checkValidate(title)){
             throw new IllegalArgumentException("Title cannot be empty");
