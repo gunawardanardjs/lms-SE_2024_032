@@ -19,10 +19,8 @@ public class LibraryController {
     }
 
     public void addItem(String type, String id, String title, String detail){
-        for(LibraryItem item : items){
-            if(item.getId() == id){
-                throw new IllegalArgumentException("ID cannot be duplicated");
-            }
+        if(library.hasItem(id)){
+            throw new IllegalArgumentException("ID cannot be duplicated");
         }
         switch(type){
             case "Book" : library.addItem(new Book(id, title, detail));
