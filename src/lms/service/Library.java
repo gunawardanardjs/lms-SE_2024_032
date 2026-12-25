@@ -14,17 +14,27 @@ public class Library{
 
     public void addItem(LibraryItem item){
         items.add(item);
-        System.out.println("Added the item " + item.getTitle());
+//        System.out.println("Added the item " + item.getTitle());
     }
 
-    public void addBook(Book book){
-        items.add(book);
-        System.out.println("Added the book " + book.getTitle());
-    }
+//    public void addBook(Book book){
+//        items.add(book);
+//        System.out.println("Added the book " + book.getTitle());
+//    }
 
-    public void addItem(DVD dvd){
-        items.add(dvd);
-        System.out.println("Added the DVD " + dvd.getTitle());
+//    public void addItem(DVD dvd){
+//        items.add(dvd);
+//        System.out.println("Added the DVD " + dvd.getTitle());
+//    }
+
+    public boolean hasItem(String id){
+        boolean has = false;
+        for(LibraryItem item : items){
+            if(item.getId() == id){
+                has = true;
+                return has;
+            }
+        }return has;
     }
 
     public void streamIfPossible(LibraryItem item){
@@ -61,20 +71,6 @@ public class Library{
     public List<Member> getMembers(){
         return members;
     }
-//
-//    public Book findBookByIsbn(String isbn) {
-//        for (LibraryItem item : items) {
-//            if (item instanceof Book) {
-//                Book book = (Book) item;
-//                if (isbn != null && isbn.equals(book.getIsbn())) {
-//                    System.out.println("Book found");
-//                    return book;
-//                }
-//            }
-//        }
-//        System.out.println("Book Not Found");
-//        return null;
-//    }
 
     public void printAllLateFees(int daysLate) {
         System.out.println("\n-----Late fees if " + daysLate + " days late-----");
