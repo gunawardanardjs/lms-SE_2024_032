@@ -30,7 +30,7 @@ public class Library{
     public boolean hasItem(String id){
         boolean has = false;
         for(LibraryItem item : items){
-            if(item.getId() == id){
+            if(item.getId().equals(id)){
                 has = true;
                 return has;
             }
@@ -104,7 +104,7 @@ public class Library{
 
     public Member findMember(String memberId){
         for(Member member : members){
-            if(member.getMemberId() == memberId){
+            if(member.getMemberId().equals(memberId)){
                 return member;
             }
         }
@@ -113,7 +113,7 @@ public class Library{
 
     public LibraryItem findItem(String itemId) throws ItemNotAvailableException{
         for(LibraryItem item : items){
-            if(item.getId() == itemId){
+            if(item.getId().equals(itemId)){
                 return item;
             }
         }
