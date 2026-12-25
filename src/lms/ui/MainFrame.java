@@ -163,7 +163,7 @@ public class  MainFrame extends JFrame {
         for (LibraryItem item : libraryController.getitems()) {
             tableModel.addRow(new Object[]{
                     item.getId(), item.getTitle(), item.getClass().getSimpleName(),
-                    detailOf(item), item.isBorrowed() ? "On loan" : "Available"});
+                    detailOf(item), item.isBorrowed() ? "On loan : " + item.getBorrower().getName() : "Available"});
         }
     }
 
