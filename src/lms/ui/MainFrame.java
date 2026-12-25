@@ -2,6 +2,7 @@ package lms.ui;
 
 import lms.model.*;
 import lms.service.Library;
+import lms.service.LibraryController;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
@@ -9,7 +10,7 @@ import java.awt.*;
 
 public class  MainFrame extends JFrame {
 
-    private final Library library;
+    private final LibraryController libraryController;
     private final DefaultTableModel tableModel;
 
     // form widgets
@@ -25,9 +26,9 @@ public class  MainFrame extends JFrame {
 
     private final JLabel statusLabel = new JLabel(" Ready");
 
-    public MainFrame(Library library) {
+    public MainFrame(LibraryController libraryController) {
         super("Library Management System");
-        this.library = library;
+        this.libraryController = libraryController;
 
         // ---- table (CENTER) ----
         String[] columns = {"ID", "Title", "Type", "Detail", "Status"};
@@ -79,7 +80,7 @@ public class  MainFrame extends JFrame {
 
     private void refreshTable() {
         tableModel.setRowCount(0);
-        for (LibraryItem item : library.getItems()) {
+        for (LibraryItem item : libraryController.getitems()) {
             tableModel.addRow(new Object[]{
                     item.getId(), item.getTitle(), item.getClass().getSimpleName(),
                     detailOf(item), item.isBorrowed() ? "On loan" : "Available"});
