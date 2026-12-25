@@ -71,7 +71,7 @@ public abstract class LibraryItem implements Loanable{
             isBorrowed = true;
             borrower = member;
             member.incrementBorrowedCount();
-            System.out.println("\"" + getTitle() + "\" loaned to " + member.getName());
+//            System.out.println("\"" + getTitle() + "\" loaned to " + member.getName());
         }
     }
 
@@ -83,7 +83,7 @@ public abstract class LibraryItem implements Loanable{
         isBorrowed = false;
         borrower.decrementBorrowedCount();
         borrower = null;
-        System.out.println("\"" + getTitle() + "\" returned");
+//        System.out.println("\"" + getTitle() + "\" returned");
     }
 
     @Override
