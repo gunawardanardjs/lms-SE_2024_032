@@ -1,0 +1,175 @@
+@startuml Library Management System
+
+title Library Management System - Class Diagram
+
+package lms {
+    class Main {
+        + {static} main(args : String[]) : void
+    }
+
+    package model {
+        interface Loanable {
+            + loan(member : Member) : void
+            + returnItem() : void
+        }
+
+        interface Reservable {
+            + reserve(member : Member) : void
+            + cancelReservation() : void
+            + isReserved() : boolean
+            + reservationLabel() : String
+        }
+
+        abstract class LibraryItem {
+            - id : String
+            - title : String
+            - isBorrowed : boolean
+            - borrower : Member
+            + LibraryItem(id : String, title : String)
+            + validateText(text : String) : boolean
+            + getId() : String
+            + setId(id : String) : void
+            + getTitle() : String
+            + setTitle(title : String) : void
+            + isBorrowed() : boolean
+            + borrowItem() : void
+            + getBorrower() : Member
+            + {abstract} calculateLateFee(daysLate : int) : double
+            + loan(member : Member) : void
+            + returnItem() : void
+            + toString() : String
+        }
+
+        class Book {
+            - author : String
+            - reservedBy : Member
+            + Book(id : String, title : String, author : String)
+            + getAuthor() : String
+            + setAuthor(author : String) : void
+            + checkValidate(text : String) : boolean
+            + calculateLateFee(daysLate : int) : double
+            + reserve(member : Member) : void
+            + cancelReservation() : void
+            + isReserved() : boolean
+            + toString() : String
+        }
+
+        class DVD {
+            - durationMinutes : int
+            + DVD(id : String, title : String, durationMinutes : int)
+            + getDurationMinutes() : int
+            + setDurationMinutes(durationMinutes : int) : void
+            + calculateLateFee(daysLate : int) : double
+        }
+
+        class Magazine {
+            - issueNumber : int
+            + Magazine(id : String, title : String, issueNumber : int)
+            + getIssueNumber() : int
+            + calculateLateFee(daysLate : int) : double
+        }
+
+        class Member {
+            - memberId : String
+            - name : String
+            - borrowedCount : int
+            - maxBorrowLimit : int
+            + Member(memberId : String, name : String, maxBorrowLimit : int)
+            + getMemberId() : String
+            + setMemberId(memberId : String) : void
+            + getName() : String
+            + setName(name : String) : void
+            + getMaxBorrowLimit() : int
+            + setMaxBorrowLimit(maxBorrowLimit : int) : void
+            + getBorrowedCount() : int
+            + setBorrowedCount(borrowedCount : int) : void
+            + incrementBorrowedCount() : void
+            + decrementBorrowedCount() : void
+            + compareTo(other : Member) : int
+            + toString() : String
+        }
+
+        class Student {
+            - {static} STUDENT_BORROW_LIMIT : int
+            + Student(memberId : String, name : String)
+        }
+
+        class Staff {
+            - {static} STAFF_BORROW_LIMIT : int
+            + Staff(memberId : String, name : String)
+        }
+    }
+
+    package service {
+        class Library {
+            - items : List<LibraryItem>
+            - members : List<Member>
+            + addItem(item : LibraryItem) : void
+            + addBook(book : Book) : void
+            + addItem(dvd : DVD) : void
+            + streamIfPossible(item : LibraryItem) : void
+            + addMember(member : Member) : void
+            + listItems() : void
+            + listmembers() : void
+            + getItems() : List<LibraryItem>
+            + getMembers() : List<Member>
+            + printAllLateFees(daysLate : int) : void
+            + lend(thing : Loanable, member : Member) : void
+            + reserveIfPossible(item : LibraryItem, member : Member) : void
+            + printMembersByActivity() : void
+            + findMember(memberId : String) : Member
+            + findItem(itemId : String) : LibraryItem
+            + borrowItem(itemId : String, memberId : String) : void
+            + returnItem(itemId : String) : void
+        }
+    }
+
+    package ui {
+        class MainFrame {
+            - library : Library
+            - tableModel : DefaultTableModel
+            + MainFrame(library : Library)
+            - refreshTable() : void
+            - detailOf(item : LibraryItem) : String
+        }
+    }
+
+    package exception {
+        class ItemNotAvailableException {
+            + ItemNotAvailableException(message : String)
+        }
+
+        class MemberNotFoundException {
+            - memberId : String
+            + MemberNotFoundException(memberId : String)
+            + getMemberId() : String
+        }
+    }
+}
+
+LibraryItem ..|> Loanable
+Book --|> LibraryItem
+Book ..|> Reservable
+DVD --|> LibraryItem
+Magazine --|> LibraryItem
+
+Student --|> Member
+Staff --|> Member
+Member ..|> java.lang.Comparable
+
+LibraryItem "0..1" --> "0..1" Member : borrower
+Book "0..1" --> "0..1" Member : reservedBy
+Library "1" o-- "0..*" LibraryItem : items
+Library "1" o-- "0..*" Member : members
+
+Library ..> Loanable : lends
+Library ..> Reservable : reserves
+MainFrame --> Library
+Main ..> Library
+Main ..> MainFrame
+
+LibraryItem ..> ItemNotAvailableException
+LibraryItem ..> MemberNotFoundException
+Library ..> ItemNotAvailableException
+Library ..> MemberNotFoundException
+
